@@ -1,4 +1,4 @@
-import styles from "./Carrinho.module.css";
+import styles from './Carrinho.module.css';
 
 function Carrinho({ pedidos }) {
     const valorTotal = pedidos.reduce((acc, item) => {
@@ -7,35 +7,33 @@ function Carrinho({ pedidos }) {
 
     return (
         <div className={styles.containerCarrinho}>
-
             <div className={styles.subtituloBox}>
-                 <h2>🛒 Resumo da Compra</h2>
+                <h2 className={styles.subtitulo}>🛒 Resumo da Compra</h2>
             </div>
-
             <ul className={styles.listaProdutos}>
-                {pedidos.map((item) => {
+                {pedidos.map((item) => { //para passar as props
                     const subtotal = item.preco * item.quantidade;
 
                     return (
                         <li key={item.id} className={styles.cardItem}>
-                            <img className={styles.fotoProduto} src={item.imagem} />
+                            <img className={styles.fotoProduto} src={item.imagem}></img>
                             <div className={styles.infoProduto}>
-                                <h3>{item.infoProduto}</h3>
-                                <p>{item.infoProduto}</p>
+                                <h3>{item.nome}</h3>
+                                <p>Quantidade: {item.quantidade}</p>
                             </div>
 
                             <div className={styles.precoBox}>
                                 <span>R$ {subtotal.toFixed(2)}</span>
                             </div>
                         </li>
-                    )
+                    );
                 })}
             </ul>
 
             <hr className={styles.linhaDivisoria} />
 
             <div className={styles.totalBox}>
-                <span>Total a pagar:</span>
+                <span className={styles.totalTexto}> Total a pagar:</span>
                 <span className={styles.valorDestaque}>R$ {valorTotal}</span>
             </div>
 
@@ -43,7 +41,7 @@ function Carrinho({ pedidos }) {
                 <button className={styles.botaoFinalizar}>Finalizar Compra</button>
             </div>
         </div>
-    )
+    );
 }
 
 export default Carrinho;
